@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ไทยช่วยไทยพลัส Premium Pro</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Anuphan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3a8a, #0d9488);
+            --accent-color: #0d9488;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: #e2e8f0;
+            font-family: 'Anuphan', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+        }
+
+        /* Mobile-First Main Container Layout */
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-header {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.15);
+        }
+
+        .app-header h4 {
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .app-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            padding-bottom: 100px; /* Space for sticky bars & nav */
+        }
+
+        /* Utility Components */
+        .card-premium {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+
+        .segment-control {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .segment-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #64748b;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .segment-btn.active {
+            background: #ffffff;
+            color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Large Inputs & Custom Elements */
+        .form-label-premium {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control-premium {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .form-control-premium:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+            outline: none;
+        }
+
+        /* Qty Button Group */
+        .qty-group {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .qty-btn {
+            border: none;
+            background: #f8fafc;
+            width: 55px;
+            height: 54px;
+            font-size: 1.4rem;
+            color: #1e3a8a;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:active {
+            background: #e2e8f0;
+        }
+
+        .qty-input {
+            border: none !important;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            width: 100%;
+            height: 54px;
+            background: transparent;
+        }
+
+        /* Metric Displays */
+        .giant-total-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            border: 2px dashed #cbd5e1;
+            margin-top: 20px;
+        }
+
+        .giant-price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .sub-metrics {
+            display: flex;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+
+        .metric-col {
+            flex: 1;
+            text-align: center;
+        }
+
+        .text-gov { color: #0d9488; font-weight: 700; }
+        .text-user { color: #b45309; font-weight: 700; }
+
+        /* History Elements */
+        .history-list-wrapper {
+            max-height: calc(100vh - 340px);
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .bill-card {
+            border-left: 5px solid #1e3a8a;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .item-row-breakdown {
+            font-size: 0.88rem;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        /* Sticky Summary Bar for History */
+        .history-sticky-summary {
+            position: absolute;
+            bottom: 74px; /* Sits right above the main bottom nav */
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 2px solid #e2e8f0;
+            padding: 12px 20px;
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.04);
+            z-index: 99;
+        }
+
+        /* Fixed Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 74px;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 33.33%;
+            height: 100%;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-btn i {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-btn.active {
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Global Shared Header -->
+    <div class="app-header">
+        <h4><i class="fa-solid fa-wallet me-2"></i>ไทยช่วยไทยพลัส Pro</h4>
+        <p class="mb-0 opacity-75 small">ระบบคำนวณและจัดบิลสิทธิประโยชน์อัจฉริยะ</p>
+    </div>
+
+    <!-- MAIN INTERACTIVE CONTENT AREA -->
+    <div class="app-content">
+        <!-- ==================== MODE 1: QUICK CALC ==================== -->
+        <div id="section-quick" class="app-section">
+            <div class="segment-control">
+                <button class="segment-btn active" data-submode="price-to-gov">คำนวณจากราคาเต็ม</button>
+                <button class="segment-btn" data-submode="gov-to-price">คำนวณจากสิทธิรัฐ</button>
+            </div>
+
+            <!-- Submode A: Full Price Input -->
+            <div id="submode-price-to-gov" class="quick-submode-pane">
+                <div class="card-premium">
+                    <label class="form-label-premium">ราคาสินค้าเต็ม (บาท)</label>
+                    <div class="input-group mb-4">
+                        <input type="text" id="q-full-input" class="form-control form-control-premium text-end num-format" placeholder="0.00" inputmode="decimal">
+                        <span class="input-group-text bg-light border-2 border-start-0 px-3 fw-bold text-secondary">฿</span>
+                    </div>
+
+                    <div class="giant-total-box">
+                        <small class="text-uppercase tracking-wider text-muted fw-bold">เงินที่ต้องเติมเข้าแอปเป๋าตัง</small>
+                        <div id="q-user-pay-a" class="giant-price text-user">0.00</div>
+                        
+                        <div class="sub-metrics">
+                            <div class="metric-col border-end">
+                                <small class="d-block text-muted small">รัฐช่วยออก (60%)</small>
+                                <span id="q-gov-share-a" class="text-gov fs-5">0.00</span>
+                            </div>
+                            <div class="metric-col">
+                                <small class="d-block text-muted small">ราคาสินค้ารวม</small>
+                                <span id="q-total-a" class="text-primary fw-bold fs-5">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submode B: Gov Share Input -->
+            <div id="submode-gov-to-price" class="quick-submode-pane" style="display:none;">
+                <div class="card-premium">
+                    <label class="form-label-premium">ระบุสิทธิรัฐที่ต้องการใช้ (บาท / สูงสุด 200)</label>
+                    <div class="input-group mb-4">
+                        <input type="text" id="q-gov-input" class="form-control form-control-premium text-end num-format" placeholder="0.00" inputmode="decimal">
+                        <span class="input-group-text bg-light border-2 border-start-0 px-3 fw-bold text-secondary">฿</span>
+                    </div>
+
+                    <div class="giant-total-box">
+                        <small class="text-uppercase tracking-wider text-muted fw-bold">เงินที่ต้องเติมเข้าแอปเป๋าตัง</small>
+                        <div id="q-user-pay-b" class="giant-price text-user">0.00</div>
+                        
+                        <div class="sub-metrics">
+                            <div class="metric-col border-end">
+                                <small class="d-block text-muted small">รัฐช่วยออกสูงสุด</small>
+                                <span id="q-gov-share-b" class="text-gov fs-5">0.00</span>
+                            </div>
+                            <div class="metric-col">
+                                <small class="d-block text-muted small">ต้องซื้อสินค้ามูลค่ารวม</small>
+                                <span id="q-total-b" class="text-primary fw-bold fs-5">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==================== MODE 2: SMART CART ==================== -->
+        <div id="section-cart" class="app-section" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-basket-shopping me-2"></i>รายการในบิล</h5>
+                <span class="badge bg-teal-premium p-2 text-dark border bg-light">โควตารัฐเหลือวันนี้: <strong id="quota-badge" class="text-gov">200.00</strong> ฿</span>
+            </div>
+
+            <!-- Input Card -->
+            <div class="card-premium mb-3">
+                <form id="main-cart-form" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label-premium">ชื่อสินค้า / บริการ</label>
+                        <input type="text" id="cart-item-name" class="form-control form-control-premium" placeholder="ระบุชื่อสินค้า เช่น ข้าวสาร, นมกล่อง" required>
+                        <div class="form-text text-muted small"><i class="fa-solid fa-circle-info me-1"></i>ใส่ชื่อสินค้าเพื่อบันทึกลงรายละเอียดในบิลประวัติ</div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-7">
+                            <label class="form-label-premium">ราคาเต็มต่อชิ้น</label>
+                            <div class="input-group">
+                                <input type="text" id="cart-item-price" class="form-control form-control-premium text-end num-format" placeholder="0.00" inputmode="decimal" required>
+                                <span class="input-group-text bg-light border-2 border-start-0 px-2 text-muted">฿</span>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label-premium">จำนวนสินค้า</label>
+                            <div class="qty-group">
+                                <button type="button" class="qty-btn" id="btn-qty-minus"><i class="fa-solid fa-minus"></i></button>
+                                <input type="number" id="cart-item-qty" class="qty-input" value="1" min="1">
+                                <button type="button" class="qty-btn" id="btn-qty-plus"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 rounded-4 fw-bold"><i class="fa-solid fa-cart-plus me-2"></i>เพิ่มรายการลงตะกร้า</button>
+                </form>
+            </div>
+
+            <!-- Added Items List Container -->
+            <div id="cart-items-wrapper" class="mb-3">
+                <!-- Items inject dynamically -->
+            </div>
+
+            <!-- Dynamic Cart Summary -->
+            <div id="cart-summary-card" class="giant-total-box" style="display:none;">
+                <small class="text-muted fw-bold text-uppercase">ราคาสินค้ารวมทั้งหมด (ตัวใหญ่สุด)</small>
+                <div id="summary-total-price" class="giant-price text-primary">0.00</div>
+                
+                <div class="sub-metrics">
+                    <div class="metric-col border-end">
+                        <small class="d-block text-muted small">รัฐช่วยออกรวม</small>
+                        <span id="summary-gov-share" class="text-gov fs-4">0.00</span>
+                    </div>
+                    <div class="metric-col">
+                        <small class="d-block text-muted small">เราจ่ายจริง (ต้องเติมเงิน)</small>
+                        <span id="summary-user-share" class="text-user fs-4">0.00</span>
+                    </div>
+                </div>
+                <button id="btn-save-bill" class="btn btn-success w-100 py-3 rounded-4 fw-bold mt-4 shadow-sm"><i class="fa-solid fa-cloud-arrow-up me-2"></i>บันทึกและปิดบิลนี้</button>
+            </div>
+        </div>
+
+
+        <!-- ==================== MODE 3: HISTORY ==================== -->
+        <div id="section-history" class="app-section" style="display:none;">
+            <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-clock-rotate-left me-2"></i>ประวัติบิลย้อนหลัง</h5>
+            
+            <div id="history-scroll-wrapper" class="history-list-wrapper">
+                <!-- Bills injected dynamically -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- STICKY SUMMARY BAR FOR HISTORY SCREEN -->
+    <div id="history-summary-sticky-bar" class="history-sticky-summary" style="display:none;">
+        <div class="row align-items-center">
+            <div class="col-4 text-center border-end">
+                <span class="d-block text-muted small">ซื้อสะสมรวม</span>
+                <strong id="history-grand-total" class="text-dark fs-6">0.00</strong>
+            </div>
+            <div class="col-4 text-center border-end">
+                <span class="d-block text-muted text-gov small">รัฐช่วยรวม</span>
+                <strong id="history-grand-gov" class="text-gov fs-6">0.00</strong>
+            </div>
+            <div class="col-4 text-center">
+                <span class="d-block text-muted text-user small">เราจ่ายรวม</span>
+                <strong id="history-grand-user" class="text-user fs-6">0.00</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN BOTTOM TAB NAVIGATION -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" data-target="section-quick">
+            <i class="fa-solid fa-bolt"></i>คำนวณด่วน
+        </button>
+        <button class="nav-btn" data-target="section-cart">
+            <i class="fa-solid fa-basket-shopping"></i>จัดบิลสินค้า
+        </button>
+        <button class="nav-btn" data-target="section-history">
+            <i class="fa-solid fa-clock-rotate-left"></i>ประวัติการซื้อ
+        </button>
+    </div>
+
+</div>
+
+<!-- jQuery & Bootstrap Bundle -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const CONFIG = {
+        GOV_RATE: 0.60,      // รัฐช่วย 60%
+        USER_RATE: 0.40,     // เราจ่าย 40%
+        DAILY_CAP: 200.00,   // เพดานสูงสุดของสิทธิรัฐต่อวัน
+        DB_KEY: 'thai_plus_pro_v3_localstorage'
+    };
+
+    let cartArray = [];
+
+    $(document).ready(function() {
+        refreshQuotaUI();
+
+        // ----------------------------------------------------
+        // FORM DATA FORMATTERS & UTILITIES
+        // ----------------------------------------------------
+        function fmt(num) {
+            return Number(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function unformat(str) {
+            return parseFloat(String(str).replace(/,/g, '')) || 0;
+        }
+
+        // Auto Comma Input Helper
+        $(document).on('keyup', '.num-format', function(e) {
+            if(e.key === 'ArrowLeft' || e.key === 'ArrowRight') return;
+            let val = $(this).val().replace(/[^0-9.]/g, '');
+            let parts = val.split('.');
+            if(parts.length > 2) parts = [parts[0], parts.slice(1).join('')];
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $(this).val(parts.join('.'));
+        });
+
+        // ----------------------------------------------------
+        // SYSTEM NAVIGATION CONTROL
+        // ----------------------------------------------------
+        $('.nav-btn').click(function() {
+            $('.nav-btn').removeClass('active');
+            $(this).addClass('active');
+            
+            const target = $(this).data('target');
+            $('.app-section').hide();
+            $('#' + target).show();
+
+            // Toggle Sticky Summary Bar for History view
+            if(target === 'section-history') {
+                $('#history-summary-sticky-bar').fadeIn(150);
+                renderHistoryScreen();
+            } else {
+                $('#history-summary-sticky-bar').fadeOut(150);
+            }
+        });
+
+        $('.segment-btn').click(function() {
+            $(this).siblings().removeClass('active');
+            $(this).addClass('active');
+            
+            const submode = $(this).data('submode');
+            $('.quick-submode-pane').hide();
+            $('#submode-' + submode).show();
+        });
+
+        // ----------------------------------------------------
+        // QUICK CALCULATOR LOGIC
+        // ----------------------------------------------------
+        // Mode A: Full Price -> Breakdown
+        $('#q-full-input').on('input', function() {
+            let fullPrice = unformat($(this).val());
+            let expectedGov = fullPrice * CONFIG.GOV_RATE;
+            let actualGov = Math.min(expectedGov, CONFIG.DAILY_CAP); // Caps smoothly
+            let userPay = fullPrice - actualGov;
+
+            $('#q-gov-share-a').text(fmt(actualGov));
+            $('#q-total-a').text(fmt(fullPrice));
+            $('#q-user-pay-a').text(fmt(userPay));
+        });
+
+        // Mode B: Gov Share -> Full Price
+        $('#q-gov-input').on('input', function() {
+            let desiredGov = unformat($(this).val());
+            
+            if(desiredGov > CONFIG.DAILY_CAP) {
+                desiredGov = CONFIG.DAILY_CAP;
+                $(this).val(fmt(CONFIG.DAILY_CAP));
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'เกินสิทธิสูงสุด',
+                    text: `โครงการจำกัดวงเงินรัฐช่วยสูงสุดไม่เกิน ${CONFIG.DAILY_CAP} บาทต่อวัน`,
+                    confirmButtonColor: '#1e3a8a'
+                });
+            }
+
+            let computedFullPrice = desiredGov / CONFIG.GOV_RATE;
+            let userPay = computedFullPrice - desiredGov;
+
+            $('#q-gov-share-b').text(fmt(desiredGov));
+            $('#q-total-b').text(fmt(computedFullPrice));
+            $('#q-user-pay-b').text(fmt(userPay));
+        });
+
+        // ----------------------------------------------------
+        // SMART CART: INTERACTIVE LOGIC
+        // ----------------------------------------------------
+        // Qty Increment Buttons
+        $('#btn-qty-plus').click(function() {
+            let qtyInput = $('#cart-item-qty');
+            qtyInput.val(parseInt(qtyInput.val() || 1) + 1);
+        });
+
+        $('#btn-qty-minus').click(function() {
+            let qtyInput = $('#cart-item-qty');
+            let currentVal = parseInt(qtyInput.val() || 1);
+            if(currentVal > 1) {
+                qtyInput.val(currentVal - 1);
+            }
+        });
+
+        // Add item submission and local form validation
+        $('#main-cart-form').submit(function(e) {
+            e.preventDefault();
+            
+            let name = $('#cart-item-name').val().trim();
+            let price = unformat($('#cart-item-price').val());
+            let qty = parseInt($('#cart-item-qty').val()) || 1;
+
+            if(!name) {
+                return Swal.fire({ icon: 'error', title: 'กรุณากรอกชื่อสินค้า', confirmButtonColor: '#1e3a8a' });
+            }
+            if(price <= 0) {
+                return Swal.fire({ icon: 'error', title: 'กรุณากรอกราคาที่ถูกต้อง', confirmButtonColor: '#1e3a8a' });
+            }
+
+            // Create single item object structure
+            cartArray.push({
+                id: Date.now(),
+                name: name,
+                price: price,
+                qty: qty,
+                total: price * qty
+            });
+
+            // Reset inputs cleanly
+            $('#cart-item-name').val('');
+            $('#cart-item-price').val('');
+            $('#cart-item-qty').val('1');
+
+            renderCartUI();
+        });
+
+        function renderCartUI() {
+            let wrapper = $('#cart-items-wrapper');
+            wrapper.empty();
+            let runningTotal = 0;
+
+            cartArray.forEach((item, index) => {
+                runningTotal += item.total;
+                wrapper.append(`
+                    <div class="card card-premium p-3 mb-2 border-start border-4 border-teal-premium">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-1">${item.name}</h6>
+                                <small class="text-muted">${fmt(item.price)} ฿ × ${item.qty}</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-primary">${fmt(item.total)} ฿</div>
+                                <button class="btn btn-sm text-danger px-0 pt-1 btn-remove-cart-item" data-index="${index}">
+                                    <i class="fa-solid fa-trash-can me-1"></i>ลบรายการ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // Calculate dynamic capped calculations for bill preview
+            if(cartArray.length > 0) {
+                let remainingQuota = getTodayRemainingQuota();
+                let expectedGovShare = runningTotal * CONFIG.GOV_RATE;
+                let actualGovShare = Math.min(expectedGovShare, remainingQuota);
+                let userShare = runningTotal - actualGovShare;
+
+                $('#summary-total-price').text(fmt(runningTotal));
+                $('#summary-gov-share').text(fmt(actualGovShare));
+                $('#summary-user-share').text(fmt(userShare));
+                $('#cart-summary-card').slideDown(150);
+            } else {
+                $('#cart-summary-card').slideUp(150);
+            }
+        }
+
+        // Handle inner element cart list item deletes
+        $(document).on('click', '.btn-remove-cart-item', function() {
+            let idx = $(this).data('index');
+            cartArray.splice(idx, 1);
+            renderCartUI();
+        });
+
+        // Checkout / Close Bill Logic
+        $('#btn-save-bill').click(function() {
+            if(cartArray.length === 0) return;
+
+            Swal.fire({
+                title: 'ยืนยันการบันทึกบิล?',
+                text: "ระบบจะบันทึกรายการสินค้าและหักสิทธิโควตารวมวันนี้",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0d9488',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'ตกลง, บันทึกบิล',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    let runningTotal = cartArray.reduce((sum, item) => sum + item.total, 0);
+                    let remainingQuota = getTodayRemainingQuota();
+                    let expectedGovShare = runningTotal * CONFIG.GOV_RATE;
+                    let actualGovShare = Math.min(expectedGovShare, remainingQuota);
+                    let userShare = runningTotal - actualGovShare;
+
+                    let historyDB = getHistoryDB();
+                    
+                    // Create optimized transaction object
+                    let billRecord = {
+                        id: 'BILL-' + Date.now().toString().slice(-6),
+                        date: new Date().toISOString(),
+                        items: [...cartArray],
+                        totalPrice: runningTotal,
+                        govShare: actualGovShare,
+                        userShare: userShare
+                    };
+
+                    historyDB.push(billRecord);
+                    localStorage.setItem(CONFIG.DB_KEY, JSON.stringify(historyDB));
+
+                    // Reset volatile session memory
+                    cartArray = [];
+                    renderCartUI();
+                    refreshQuotaUI();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'บันทึกสำเร็จ!',
+                        text: 'เก็บประจุข้อมูลในระบบพื้นที่จัดเก็บข้อมูลแล้ว',
+                        confirmButtonColor: '#1e3a8a'
+                    });
+                }
+            });
+        });
+
+        // ----------------------------------------------------
+        // DATABASE PERSISTENCE LAYER & RETENTION
+        // ----------------------------------------------------
+        function getHistoryDB() {
+            let data = localStorage.getItem(CONFIG.DB_KEY);
+            let db = data ? JSON.parse(data) : [];
+            
+            // Clean retention validation: Clear entries over 1 year (365 days) old
+            let oneYearAgo = Date.now() - (365 * 24 * 60 * 60 * 1000);
+            let pristineDB = db.filter(bill => new Date(bill.date).getTime() > oneYearAgo);
+            
+            if(pristineDB.length !== db.length) {
+                localStorage.setItem(CONFIG.DB_KEY, JSON.stringify(pristineDB));
+            }
+            return pristineDB;
+        }
+
+        function getTodayRemainingQuota() {
+            let db = getHistoryDB();
+            let todayStr = new Date().toDateString();
+
+            let govSpentToday = db
+                .filter(bill => new Date(bill.date).toDateString() === todayStr)
+                .reduce((sum, bill) => sum + bill.govShare, 0);
+
+            return Math.max(CONFIG.DAILY_CAP - govSpentToday, 0);
+        }
+
+        function refreshQuotaUI() {
+            $('#quota-badge').text(fmt(getTodayRemainingQuota()));
+        }
+
+        // ----------------------------------------------------
+        // HISTORY VIEW SCREEN RENDERER
+        // ----------------------------------------------------
+        function renderHistoryScreen() {
+            let db = getHistoryDB();
+            let listContainer = $('#history-scroll-wrapper');
+            listContainer.empty();
+
+            if(db.length === 0) {
+                listContainer.html('<div class="text-center py-5 text-muted"><i class="fa-solid fa-folder-open fs-1 d-block mb-2 opacity-50"></i>ไม่มีข้อมูลประวัติบิลในระบบ</div>');
+                $('#history-grand-total').text('0.00');
+                $('#history-grand-gov').text('0.00');
+                $('#history-grand-user').text('0.00');
+                return;
+            }
+
+            let grandTotal = 0, grandGov = 0, grandUser = 0;
+
+            // Render from newest to oldest
+            db.slice().reverse().forEach(bill => {
+                grandTotal += bill.totalPrice;
+                grandGov += bill.govShare;
+                grandUser += bill.userShare;
+
+                // Create inner items list elements with exact proportional allocations
+                // To display item-by-item gov breakdown accurately:
+                let allocationRatio = bill.totalPrice > 0 ? (bill.govShare / (bill.totalPrice * CONFIG.GOV_RATE)) : 1;
+
+                let itemsHTML = bill.items.map(item => {
+                    let itemExpectedGov = item.total * CONFIG.GOV_RATE;
+                    let itemActualGov = itemExpectedGov * allocationRatio;
+                    let itemUserShare = item.total - itemActualGov;
+
+                    return `
+                        <div class="item-row-breakdown d-flex justify-content-between align-items-start border-bottom pb-1 mb-1">
+                            <div>
+                                <strong class="text-dark d-block">${item.name} (×${item.qty})</strong>
+                                <span class="text-muted small">ราคาชิ้นละ ${fmt(item.price)} ฿</span>
+                            </div>
+                            <div class="text-end small">
+                                <span class="d-block fw-bold text-dark">รวม: ${fmt(item.total)} ฿</span>
+                                <span class="d-block text-gov">รัฐออก: ${fmt(itemActualGov)} ฿</span>
+                                <span class="d-block text-user">เราออก: ${fmt(itemUserShare)} ฿</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                listContainer.append(`
+                    <div class="bill-card">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                            <div>
+                                <span class="badge bg-secondary mb-1">${bill.id}</span>
+                                <div class="text-muted small"><i class="fa-regular fa-calendar-days me-1"></i>${new Date(bill.date).toLocaleString('th-TH')}</div>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted d-block">ยอดรวมทั้งบิล</small>
+                                <strong class="fs-5 text-primary">${fmt(bill.totalPrice)} ฿</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="py-1">
+                            <span class="text-muted small d-block mb-1 fw-bold"><i class="fa-solid fa-list-ul me-1"></i>รายละเอียดสินค้ารายตัว:</span>
+                            ${itemsHTML}
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-2 pt-2 border-top bg-light p-2 rounded-3">
+                            <span class="small text-muted">รัฐช่วยบิลนี้: <strong class="text-gov">${fmt(bill.govShare)} ฿</strong></span>
+                            <span class="small text-muted">เราจ่ายบิลนี้: <strong class="text-user">${fmt(bill.userShare)} ฿</strong></span>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // Set fixed summary figures
+            $('#history-grand-total').text(fmt(grandTotal));
+            $('#history-grand-gov').text(fmt(grandGov));
+            $('#history-grand-user').text(fmt(grandUser));
+        }
+    });
+</script>
+</body>
+</html>
